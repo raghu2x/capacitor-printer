@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Printer Plugin Example</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Thermal Printer Demo</h1>
+      </header>
+
+      <section class="printer-config">
+        <h2>Printer Configuration</h2>
+        <div class="form-group">
+          <label for="connectionType">Connection Type</label>
+          <select id="connectionType">
+            <option value="network">Network (WiFi/Ethernet)</option>
+            <option value="usb">USB</option>
+            <option value="bluetooth">Bluetooth</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="printerId">Printer ID/IP</label>
+          <input type="text" id="printerId" placeholder="192.168.1.100" value="192.168.1.100" />
+        </div>
+        <button id="btnDiscover" class="secondary">Discover Printers</button>
+        <div id="discoveredPrinters"></div>
+      </section>
+
+      <section class="print-actions">
+        <h2>Print Actions</h2>
+
+        <div class="action-card">
+          <h3>Print Text</h3>
+          <textarea id="textToPrint" rows="3" placeholder="Enter text to print...">Hello from Capacitor Printer Plugin!</textarea>
+          <button id="btnPrintText">Print Text</button>
+        </div>
+
+        <div class="action-card">
+          <h3>Print Formatted Text</h3>
+          <input type="text" id="formattedText" placeholder="Formatted text" value="RECEIPT" />
+          <div class="form-row">
+            <select id="textAlignment">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+            <select id="textAttribute">
+              <option value="normal">Normal</option>
+              <option value="bold" selected>Bold</option>
+              <option value="underline">Underline</option>
+            </select>
+            <select id="textSize">
+              <option value="normal">Normal</option>
+              <option value="wide">Wide</option>
+              <option value="tall">Tall</option>
+              <option value="large" selected>Large</option>
+            </select>
+          </div>
+          <button id="btnPrintFormatted">Print Formatted</button>
+        </div>
+
+        <div class="action-card">
+          <h3>Print QR Code</h3>
+          <input type="text" id="qrData" placeholder="QR Code data" value="https://capacitorjs.com" />
+          <div class="form-row">
+            <select id="qrAlignment">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+            <input type="number" id="qrSize" placeholder="Size (1-16)" value="8" min="1" max="16" style="width: 100px;" />
+          </div>
+          <button id="btnPrintQR">Print QR Code</button>
+        </div>
+
+        <div class="action-card">
+          <h3>Print Barcode</h3>
+          <input type="text" id="barcodeData" placeholder="Barcode data" value="1234567890" />
+          <div class="form-row">
+            <select id="barcodeType">
+              <option value="CODE128" selected>CODE128</option>
+              <option value="CODE39">CODE39</option>
+              <option value="EAN13">EAN13</option>
+              <option value="EAN8">EAN8</option>
+              <option value="UPC_A">UPC-A</option>
+            </select>
+            <select id="barcodeAlignment">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="number" id="barcodeWidth" placeholder="Width (2-6)" value="3" min="2" max="6" style="width: 100px;" />
+            <input type="number" id="barcodeHeight" placeholder="Height (1-255)" value="162" min="1" max="255" style="width: 100px;" />
+          </div>
+          <button id="btnPrintBarcode">Print Barcode</button>
+        </div>
+
+        <div class="action-card">
+          <h3>Print Image</h3>
+          <input type="file" id="imageFile" accept="image/*" />
+          <div class="form-row">
+            <select id="imageAlignment">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+            <input type="number" id="imageWidth" placeholder="Width (px)" value="384" min="100" max="576" style="width: 120px;" />
+          </div>
+          <canvas id="imagePreview" style="max-width: 100%; border: 1px solid #ccc; display: none; margin: 10px 0;"></canvas>
+          <button id="btnPrintImage">Print Image</button>
+        </div>
+
+        <div class="action-card">
+          <h3>Paper Control</h3>
+          <div class="button-row">
+            <button id="btnFeedLine">Feed Line</button>
+            <button id="btnCutPaper">Cut Paper</button>
+            <button id="btnOpenCashBox">Open Cash Box</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <h3>Print Sample Receipt</h3>
+          <button id="btnPrintReceipt" class="primary">Print Full Receipt</button>
+        </div>
+      </section>
+
+      <section class="log-section">
+        <h2>Log</h2>
+        <div id="logOutput"></div>
+        <button id="btnClearLog" class="secondary">Clear Log</button>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
